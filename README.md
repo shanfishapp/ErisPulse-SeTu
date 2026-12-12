@@ -1,99 +1,79 @@
-# ErisPulse-SeTu 色图模块使用文档
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
 
-## 模块概述
-ErisPulse-SeTu 是一个基于 ErisPulse SDK 的色图搜索与分享模块，支持从多个 API 获取图片，并提供交互式搜索功能。
+# ErisPulse-SeTu
 
-## 功能列表
-1. 随机获取色图
-2. 按标签/作者/PID搜索色图
-3. 切换API源
-4. 查看模块状态
-5. 多图选择下载
+<p>
+  <a href="https://pypi.org/project/ErisPulse-SeTu/"><img src="https://img.shields.io/pypi/v/ErisPulse-SeTu" alt="PyPI"></a>
+  <a href="https://pypi.org/project/ErisPulse-SeTu/"><img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python"></a>
+</p>
 
-## 命令列表
+Image random fetch and interactive search module for ErisPulse, with three built-in image source APIs.
 
-### 基础命令
-| 命令 | 功能描述 |
-|------|----------|
-| `/随机色图` 或 `随机色图` | 随机获取一张色图 |
-| `/色图` 或 `色图` | 随机获取一张色图 |
-| `/搜索色图` 或 `搜索色图` | 进入交互式搜索模式 |
-| `/切换api` 或 `切换api` | 切换API源 |
-| `/色图状态面板` 或 `色图状态面板` | 查看当前模块状态 |
+## Features
 
-### 交互式搜索流程
-1. 发送 `/搜索色图` 开始搜索
-2. 根据提示选择搜索方式：
-   - 按标签搜索
-   - 按PID搜索
-   - 按作者搜索
-3. 根据提示输入搜索条件
-4. 选择是否包含R18内容（需管理员开启R18权限）
-5. 选择返回图片数量（1-20张）
-6. 从搜索结果中选择要查看的图片
+- Fetch a random image with `/色图`
+- Interactive search by tag, PID or author with `/搜索色图`
+- Switch the active image source with `/切换api`
+- Show the status panel with `/色图状态面板`; the same data is exposed as the `get_status` service
+- Reply strategy picks Html, Markdown, Image or a plain text link based on adapter capability
 
-## 目前内置API支持情况
+## Install
 
-| API名称 | 标签搜索 | PID搜索 | 作者搜索 | 备注 |
-|---------|---------|---------|---------|------|
-| lolicon | ✓ | ✓ | ✓ | 默认API |
-| mossia | ✗ | ✓ | ✓ |  |
-| anosu | ✓ | ✗ | ✗ |  |
-
-## 配置选项
-可通过配置文件修改以下参数：
-- `current_api`: 当前使用的API（默认"lolicon"）
-- `max_retries`: 最大重试次数（默认10）
-- `r18_pass`: 是否允许R18内容（默认false）
-
-## 使用示例
-
-### 随机获取色图
-```
-用户：/色图
-机器人：收到了喵~正在为您准备图片喵~
-（稍后发送图片）
+```bash
+epsdk install SeTu
 ```
 
-### 按标签搜索
+Requires ErisPulse 2.10.0 or newer.
+
+## Commands
+
+| Command | Aliases | Description |
+|---------|---------|-------------|
+| `/色图` | `/随机色图`, bare `色图` / `随机色图` | Fetch a random image |
+| `/搜索色图` | bare `搜索色图` | Start an interactive search |
+| `/切换api` | bare `切换api` | Switch the image source |
+| `/色图状态面板` | bare `色图状态面板` | Show module status |
+
+Command names are literal Chinese strings; the command prefix is configurable through the framework command settings.
+
+## Image sources
+
+| Source | Tag search | PID search | Author search | Notes |
+|--------|------------|------------|---------------|-------|
+| lolicon | yes | yes | yes | default |
+| mossia | no | yes | yes | |
+| anosu | yes | no | no | |
+
+## Configuration
+
+Configuration keeps the 1.2.x keys under the `SeTu` section; existing configuration files load without changes.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `current_api` | `lolicon` | Active image source |
+| `max_retries` | `10` | Maximum retries for random image fetching |
+| `r18_pass` | `false` | Allow R18 content in search |
+
+Request timeout, interaction timeout and the result count range are module class constants.
+
+## Interactive search
+
+1. Send `/搜索色图`.
+2. Choose tag, PID or author search.
+3. Enter the search conditions (at most 3 tags).
+4. Choose whether R18 content is included (PID search skips this step); `r18_pass` must be enabled for R18 content.
+5. Enter the number of results (1-20).
+6. Select the images to view, separated by spaces.
+
+## Development
+
+```bash
+pytest tests
+ruff check .
 ```
-用户：/搜索色图
-机器人：请选择搜索方式：
-1. 按标签搜索
-2. 按PID搜索
-3. 按作者搜索
-回复数字选择
 
-用户：1
-机器人：请输入要搜索的标签，多个标签用空格分隔：
+Tests run offline: no real network requests and no user configuration are read.
 
-用户：初音 泳装
-机器人：是否包含R18内容？(是/否)
+## License
 
-用户：否
-机器人：要返回多少张图片？(1-20)
-
-用户：3
-机器人：正在搜索图片，请稍候...
-（稍后列出搜索结果供选择）
-```
-
-### 切换API
-```
-用户：/切换api mossia
-机器人：已切换至 mossia API
-```
-
-## **扩展性与未来计划**  
-
-**ErisPulse-SeTu 模块设计为高度可扩展的核心模块**，当前已支持多 API 源切换和交互式搜索，未来计划通过**子模块拓展 API** 的方式进一步增强功能，包括：  
-
-1. **插件化架构**：允许开发者通过标准接口添加新的图源 API，无需修改核心代码。  
-2. **社区生态**：未来将开放插件开发规范，支持第三方贡献 API 模块。  
-
-**当前原生支持的 API**（可随时通过 `/切换api` 命令切换）：  
-- **lolicon**（默认）：支持标签、PID、作者搜索  
-- **mossia**：支持 PID、作者搜索  
-- **anosu**：支持标签搜索  
-
-**未来版本将逐步解耦 API 实现**，使其成为可插拔的子模块，并提供更强大的扩展能力。
+MIT
