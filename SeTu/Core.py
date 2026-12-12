@@ -12,6 +12,8 @@ class APIConfig:
         self.supports_author = supports_author
 
 class Main:
+    min_sdk_version = "2.10.0"
+
     def __init__(self):
         self.sdk = sdk
         self.logger = sdk.logger
