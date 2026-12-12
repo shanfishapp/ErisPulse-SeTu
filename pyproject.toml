@@ -1,20 +1,28 @@
 [project]
 name = "ErisPulse-SeTu"
-version = "1.2.3"
+version = "1.3.0"
 description = "简单的色图获取模块"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [ { name = "ShanFish", email = "zcsfish@qq.com" } ]
-dependencies = [
-    "aiohttp"
-]
+dependencies = []
 
 [project.urls]
-"homepage" = "https://github.com/shanfishapp/ErisPulse-GetSeTu"
+"homepage" = "https://github.com/shanfishapp/ErisPulse-SeTu"
 
 [project.entry-points]
 "erispulse.module" = { "SeTu" = "SeTu:Main" }
 
+[tool.erispulse]
+min_sdk = "2.10.0"
+
 [tool.flit.module]
 name = "SeTu"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
