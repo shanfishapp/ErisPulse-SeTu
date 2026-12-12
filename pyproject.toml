@@ -1,6 +1,6 @@
 [project]
 name = "ErisPulse-SeTu"
-version = "1.2.2"
+version = "1.2.3"
 description = "简单的色图获取模块"
 readme = "README.md"
 requires-python = ">=3.9"
